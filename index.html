@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Khushi – My Forever ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom, #ff758c, #ff7eb3);
+    text-align: center;
+    color: #2b2b2b;
+    overflow-x: hidden;
+}
+
+section {
+    min-height: 100vh;
+    padding: 60px 20px;
+}
+
+h1 {
+    font-size: 3em;
+    color: #7a0026;
+}
+
+h2 {
+    font-size: 2.2em;
+    color: #7a0026;
+}
+
+p {
+    font-size: 1.2em;
+    max-width: 850px;
+    margin: 20px auto;
+    line-height: 1.7;
+}
+
+button {
+    background: #b3004b;
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    font-size: 1.2em;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 15px;
+    transition: 0.3s;
+}
+button:hover {
+    transform: scale(1.1);
+}
+
+img {
+    width: 300px;
+    max-width: 90%;
+    border-radius: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Falling Hearts */
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+/* Popup */
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+}
+.popup-content {
+    background: #fff0f5;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 420px;
+    animation: pop 0.4s ease;
+}
+@keyframes pop {
+    from {transform: scale(0.6); opacity:0;}
+    to {transform: scale(1); opacity:1;}
+}
+
+/* Running NO button */
+#noBtn {
+    position: absolute;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<section>
+    <h1>Khushi ❤️</h1>
+    <p>You are my heart, my peace, my everything.</p>
+    <img src="photo.jpg">
+    <h2>Will you be my Valentine? 💖</h2>
+
+    <button onclick="scrollToPage(2)">YES ❤️</button>
+    <button id="noBtn" onmouseover="moveNo()">NO 😄</button>
+</section>
+
+<!-- PAGE 2 -->
+<section>
+    <h2>Hehehe 😌</h2>
+    <p>
+        I knew your heart would say yes.  
+        You make my world brighter just by being in it.
+    </p>
+    <button onclick="openPopup('You clicked YES 🥹❤️ My heart is smiling forever!')">
+        Click here to see 💕
+    </button>
+</section>
+
+<!-- PAGE 3 -->
+<section>
+    <h2>My Feelings for You 🌸</h2>
+    <p>
+        Khushi, my life is fully dedicated to you only.  
+        You are my only wish and the love of my love.  
+        Every dream I see has your name written on it.
+    </p>
+    <button onclick="openPopup('I promise to love you more every single day 💍❤️')">
+        A little surprise 💌
+    </button>
+</section>
+
+<!-- PAGE 4 -->
+<section>
+    <h2>A Letter From My Heart 💖</h2>
+    <p>
+        If I get a thousand lives,  
+        I will find you in every one.  
+        If I get one wish,  
+        it will always be YOU.
+    </p>
+</section>
+
+<!-- PAGE 5 -->
+<section>
+    <h2>One Last Question… 🥹❤️</h2>
+    <p>
+        Will you be with me my whole life?  
+        Through smiles, tears, and everything in between?
+    </p>
+
+    <button onclick="openPopup('Forever starts today 💍💖 I love you endlessly, Khushi')">
+        YES ❤️
+    </button>
+    <button id="noBtn2" onmouseover="moveNo2()">NO 😜</button>
+</section>
+
+<!-- PAGE 6 -->
+<section>
+    <h2>Forever Us 💞</h2>
+    <p>
+        Thank you for choosing me.  
+        You are my today, my tomorrow, and my forever.
+    </p>
+</section>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <h2>💖</h2>
+        <p id="popupText"></p>
+        <button onclick="closePopup()">Close ❤️</button>
+    </div>
+</div>
+
+<script>
+// Scroll
+function scrollToPage(n) {
+    document.querySelectorAll('section')[n-1].scrollIntoView({behavior:'smooth'});
+}
+
+// Popup
+function openPopup(text) {
+    document.getElementById('popupText').innerText = text;
+    document.getElementById('popup').style.display = 'flex';
+}
+function closePopup() {
+    document.getElementById('popup').style.display = 'none';
+}
+
+// Running NO buttons
+function moveNo() {
+    noBtn.style.left = Math.random()*80 + "%";
+    noBtn.style.top = Math.random()*80 + "%";
+}
+function moveNo2() {
+    noBtn2.style.left = Math.random()*80 + "%";
+    noBtn2.style.top = Math.random()*80 + "%";
+}
+
+// Falling hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
